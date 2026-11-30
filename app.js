@@ -27,7 +27,15 @@
  function guide(e){
   const s=e.steps[state.step]; if(!s)return '';
   const subs=(s.substeps||[]).map(x=>`<details class="substep"><summary>${esc(x.title)}</summary>${x.path?`<p class="path">${esc(x.path)}</p>`:''}${numbered(x.actions)}</details>`).join('');
-  return `<section class="step-detail" id="step-detail"><div class="eyebrow">STEP ${String(state.step+1).padStart(2,'0')} / ${e.steps.length}</div><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p><h4>확인할 사항</h4>${numbered(s.checks)}${subs?`<h4>세부 조작</h4>${subs}`:''}${s.warning?`<aside class="warning">주의 · ${esc(s.warning)}</aside>`:''}<div class="video-placeholder">▶<span>작동 영상 추가 예정</span><small>실제 MP4 영상은 아직 포함되지 않았습니다.</small></div><div class="step-actions"><button data-prev ${state.step===0?'disabled':''}>이전 단계</button><button class="primary" data-next ${state.step===e.steps.length-1?'disabled':''}>다음 단계</button></div></section>`;
+  return `<section class="step-detail" id="step-detail"><div class="eyebrow">STEP ${String(state.step+1).padStart(2,'0')} / ${e.steps.length}</div><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p><h4>확인할 사항</h4>${numbered(s.checks)}${subs?`<h4>세부 조작</h4>${subs}`:''}${s.warning?`<aside class="warning">주의 · ${esc(s.warning)}</aside>`:''}
+<video controls playsinline preload="none"
+       style="width:100%; border-radius:12px; background:#000;">
+  <source
+    src="assets/videos/${e.assetPrefix}_step${String(state.step+1).padStart(2,'0')}.mp4"
+    type="video/mp4">
+  동영상을 재생할 수 없습니다.
+</video>
+<div class="step-actions"><button data-prev ${state.step===0?'disabled':''}>이전 단계</button><button class="primary" data-next ${state.step===e.steps.length-1?'disabled':''}>다음 단계</button></div></section>`;
  }
  function safety(e){return `<section class="cards">${e.safety.map(x=>`<article class="line-card"><strong>${esc(x.title)}</strong><p>${esc(x.description)}</p></article>`).join('')}</section>`;}
  function troubles(e){return `<section class="cards">${e.troubles.map(x=>`<details class="trouble"><summary>${esc(x.title)}</summary><div class="trouble-content"><p><strong>가능한 원인</strong> ${esc(x.brief)}</p><strong>확인 및 해결 방법</strong>${numbered(x.actions)}${x.staffRequired?'<aside class="warning">담당자 점검 필요 · 강제 조작하거나 분해하지 마세요.</aside>':''}</div></details>`).join('')}</section>`;}
